@@ -1,0 +1,10 @@
+# 个人密钥/隐私/运行时状态——绝不提交
+config.json
+resume.md
+.window_pos.json
+
+# Python / 虚拟环境
+.venv/
+venv/
+__pycache__/
+*.pyc

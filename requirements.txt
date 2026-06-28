@@ -1,0 +1,12 @@
+# 抓系统播放声（Windows WASAPI loopback）
+PyAudioWPatch>=0.2.12.7
+# 本地语音转文字（CTranslate2 优化版 Whisper）
+faster-whisper>=1.0.3
+# 数值处理 / 重采样
+numpy>=1.24
+# 调用国内大模型（DeepSeek / 通义千问，均兼容 OpenAI 格式）
+openai>=1.30
+# 桌面置顶半透明悬浮窗
+PyQt6>=6.6
+# 全局快捷键（显隐悬浮窗、翻看历史答案，会议中不用切窗口）
+keyboard>=0.13.5

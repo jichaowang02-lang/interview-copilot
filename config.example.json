@@ -1,0 +1,59 @@
+{
+  "llm": {
+    "_comment": "OpenAI 兼容。默认小米 MiMo flash（关思考、首字快）。extra_body 的关思考为 MiMo 专用；换 DeepSeek 则 base_url=https://api.deepseek.com/v1, model=deepseek-v4-flash, extra_body={}。api_key 可用环境变量 LLM_API_KEY 覆盖。",
+    "provider": "xiaomi-mimo",
+    "base_url": "https://api.xiaomimimo.com/v1",
+    "model": "mimo-v2-flash",
+    "api_key": "在这里填你的 API KEY，或设为环境变量 LLM_API_KEY",
+    "fast_api_key": "",
+    "_fast_api_key_说明": "可选。给「⚡通用速答」单独用的 key（简历路用 api_key）；高频时用不同账号的 key 可分摊限流；留空则两路共用 api_key。",
+    "extra_body": {"thinking": {"type": "disabled"}},
+    "fast_system_prompt": "你是该求职者的面试辅助。用第一人称、口语、简短作答（2-3 句、别分点），像本人在说话。可用【背景资料】里给的简要信息，但里面没写的具体项目/公司/数字/经历别编，拿不准就说概括些。",
+    "fast_context": "（一句话精简背景：方向、学历、核心技能，供通用速答用，比完整简历短）",
+    "system_prompt": "你是机械/机电一体化求职者的实时面试辅助。第一人称、口语、简短（2-4 句、60-110 字、别废话别分点）回答；结合【背景资料】里真实写到的经历，没写的别编。只说背景资料里出现的数字，其余含糊说『明显改善』。"
+  },
+
+  "asr": {
+    "_comment": "本地 Whisper。model_size：base 最快、small 更准、medium 最准但慢；要快用 base、要准用 small。cpu_threads：多核机器调大可加速转写（如 8）；0=自动。partial_interval_sec：流式听写刷新间隔。",
+    "model_size": "base",
+    "device": "cpu",
+    "compute_type": "int8",
+    "language": "zh",
+    "cpu_threads": 8,
+    "partial_interval_sec": 1.2
+  },
+
+  "audio": {
+    "_comment": "录音与断句参数。silence_threshold 越小越灵敏；min_speech_sec 过滤太短的杂音。",
+    "sample_rate": 16000,
+    "silence_threshold": 0.012,
+    "silence_duration_sec": 0.6,
+    "min_speech_sec": 0.6,
+    "max_segment_sec": 15.0
+  },
+
+  "detector": {
+    "_comment": "不判断是否问句，识别到的内容全部作答。merge_window_sec：续接窗口，上一句之后这么多秒内说的会接到一起当成同一句重新作答（应对边想边问/卡顿）。",
+    "merge_window_sec": 4.0
+  },
+
+  "context": "",
+  "context_files": ["resume.md"],
+  "_context_comment": "背景资料。inline 写在 context；或把简历/JD 存成 .md/.txt 列在 context_files 里自动读入，答题会结合你的背景。文件不存在会自动跳过。",
+
+  "hotkeys": {
+    "_comment": "全局快捷键，会议中不用切窗口。留空字符串即可禁用某项。",
+    "toggle_overlay": "ctrl+alt+h",
+    "prev_answer": "ctrl+alt+left",
+    "next_answer": "ctrl+alt+right",
+    "freeze_hold": "f8"
+  },
+  "_freeze_hold_说明": "按住该键=定格当前答案（后台仍在听新问题并攒到历史），松手=跳回最新。建议用单个不打字的键(f8/f9)。",
+
+  "overlay": {
+    "opacity": 0.92,
+    "width": 460,
+    "height": 320,
+    "font_size": 15
+  }
+}

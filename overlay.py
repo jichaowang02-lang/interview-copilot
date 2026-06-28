@@ -301,3 +301,10 @@ class OverlayWindow(QWidget):
         super().resizeEvent(e)
         if self._ready:
             self._save_geom()
+
+    def closeEvent(self, e):
+        # 点 ❌ / 关闭窗口 = 彻底退出整个程序（停止抓音频、不再烧 token）
+        app = QApplication.instance()
+        if app:
+            app.quit()
+        super().closeEvent(e)
